@@ -6,8 +6,8 @@ type Random struct {
 	rand *rand.Rand
 }
 
-func NewRandom() *Random {
-	return &Random{
+func NewRandom() Random {
+	return Random{
 		rand: rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())),
 	}
 }

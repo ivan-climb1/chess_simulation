@@ -1,19 +1,42 @@
 package chess
 
+import (
+	"fmt"
+	"time"
+)
+
 type Rook struct {
-	m_id     int
-	m_random Random
-	m_board  *Board
+	id     int
+	random Random
+	board  *Board
 }
 
-func NewRock(id int, board *Board) *Rook {
+func NewRook(id int, board *Board) *Rook {
 	return &Rook{
-		m_id:     id,
-		m_board:  board,
-		m_random: *NewRandom(),
+		id:     id,
+		board:  board,
+		random: NewRandom(),
 	}
 }
 
 func (rook *Rook) Run() {
+	step := 0
+	for step < TotalSteps {
+		current := rook.board.GetPosition(rook.id)
+		target := rook.random.NextSquare(current)
+
+		if rook.board.MoveRook(rook.id, target) {
+			step++
+			message := fmt.Sprintf("Rook %d move number %d -> (%d, %d)", rook.id, step, target.Row, target.Col)
+			WriteLog(message)
+
+			if step < TotalSteps {
+				time.Sleep(SleepTime)
+			}
+		} else {
+			message := fmt.Sprintf("Rook %d move number %d -> timeout", rook.id, step)
+			WriteLog(message)
+		}
+	}
 
 }

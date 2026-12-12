@@ -1,7 +1,6 @@
 package chess
 
 import (
-	"math/rand/v2"
 	"sync"
 	"time"
 )
@@ -9,7 +8,6 @@ import (
 type Board struct {
 	mutex        sync.Mutex
 	cond         *sync.Cond
-	rand         *rand.Rand
 	cells        [BoardSize * BoardSize]bool
 	positions    map[int]Square
 	blockedCells map[int]int
@@ -17,7 +15,6 @@ type Board struct {
 
 func NewBoard(rookCount int) *Board {
 	board := &Board{
-		rand:         rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())),
 		positions:    make(map[int]Square, rookCount),
 		blockedCells: make(map[int]int),
 	}
@@ -73,6 +70,8 @@ func (board *Board) MoveRook(rookId int, target Square) bool {
 			continue
 		}
 
+		board.releaseCell(blockedCellIndx)
+		return false
 	}
 
 }
