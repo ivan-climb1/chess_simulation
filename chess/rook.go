@@ -6,24 +6,22 @@ import (
 )
 
 type Rook struct {
-	id     int
-	random Random
-	board  *Board
+	id    int
+	board *Board
 }
 
-func NewRook(id int, board *Board) *Rook {
-	return &Rook{
-		id:     id,
-		board:  board,
-		random: NewRandom(),
+func NewRook(id int, board *Board) Rook {
+	return Rook{
+		id:    id,
+		board: board,
 	}
 }
 
-func (rook *Rook) Run() {
+func (rook Rook) Run() {
 	step := 0
 	for step < TotalSteps {
 		current := rook.board.GetPosition(rook.id)
-		target := rook.random.NextSquare(current)
+		target := nextSquare(current)
 
 		if rook.board.MoveRook(rook.id, target) {
 			step++

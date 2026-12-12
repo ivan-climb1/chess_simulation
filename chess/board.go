@@ -21,10 +21,9 @@ func NewBoard(rookCount int) *Board {
 
 	board.cond = sync.NewCond(&board.mutex)
 
-	random := NewRandom()
 	for id := 1; id <= rookCount; id++ {
 		for {
-			candidate := Square{random.BoardIndex(), random.BoardIndex()}
+			candidate := Square{randomBoardIndex(), randomBoardIndex()}
 			if !board.cells[toIndex(candidate)] {
 				board.cells[toIndex(candidate)] = true
 				board.positions[id] = candidate
@@ -140,4 +139,16 @@ func (board *Board) releaseCell(blockedCellIdx int) {
 	if board.blockedCells[blockedCellIdx] == 0 {
 		delete(board.blockedCells, blockedCellIdx)
 	}
+}
+
+func stepTowards(from, to int) int {
+	if to > from {
+		return 1
+	}
+
+	if to < from {
+		return -1
+	}
+
+	return 0
 }

@@ -2,37 +2,27 @@ package chess
 
 import "math/rand/v2"
 
-type Random struct {
-	rand *rand.Rand
+func randomBoardIndex() int {
+	return rand.IntN(BoardSize)
 }
 
-func NewRandom() Random {
-	return Random{
-		rand: rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())),
-	}
-}
-
-func (random *Random) BoardIndex() int {
-	return random.rand.IntN(BoardSize)
-}
-
-func (random *Random) NextSquare(current Square) Square {
+func nextSquare(current Square) Square {
 	target := current
-	if random.needMoveByColumns() {
-		target.Col = random.otherInRange(current.Col)
+	if needMoveByColumns() {
+		target.Col = otherInRange(current.Col)
 	} else {
-		target.Row = random.otherInRange(current.Row)
+		target.Row = otherInRange(current.Row)
 	}
 
 	return target
 }
 
-func (random *Random) needMoveByColumns() bool {
-	return random.rand.IntN(2) == 0
+func needMoveByColumns() bool {
+	return rand.IntN(2) == 0
 }
 
-func (random *Random) otherInRange(current int) int {
-	candidate := random.BoardIndex()
+func otherInRange(current int) int {
+	candidate := randomBoardIndex()
 	if candidate != current {
 		return candidate
 	}
